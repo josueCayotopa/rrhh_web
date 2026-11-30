@@ -24,6 +24,7 @@ export const GRUPOS = [
       { clave: 'solicitudes', nombre: 'Solicitudes de vacaciones', ruta: '/vacaciones/solicitudes', icono: 'solicitudes', estado: 'listo', descripcion: 'Lo que el personal pide desde la intranet.', indicador: 'sol_pendientes' },
       { clave: 'vacaciones', nombre: 'Vacaciones del personal', ruta: '/vacaciones/personal', icono: 'vacaciones', estado: 'listo', descripcion: 'Saldos, historial de goce y compra, registro en planilla.' },
       { clave: 'permisos', nombre: 'Permisos', ruta: '/permisos', icono: 'permisos', estado: 'listo', descripcion: 'Formato de autorización: trabajador, jefe y RR.HH.' },
+      { clave: 'asistencia', nombre: 'Control de asistencia', ruta: '/asistencia', icono: 'asistencia', estado: 'listo', descripcion: 'Marcas de los relojes por trabajador y día; tareo 21 al 20.' },
     ],
   },
   {

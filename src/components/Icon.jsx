@@ -8,6 +8,7 @@ const PATHS = {
   solicitudes: <><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></>,
   vacaciones: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
   permisos: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  asistencia: <><path d="M12 11c0 3.5-1 6.5-3 9" /><path d="M8.5 7.5A5 5 0 0 1 17 11c0 2.5-.4 4.8-1.3 6.9" /><path d="M5.5 10.5A7 7 0 0 1 19 8.5" /><path d="M4 15c.6-1.3 1-2.6 1-4" /><path d="M12 3a8 8 0 0 0-5.7 2.4" /></>,
   legajo: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
   boletas: <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></>,
   buscar: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>,

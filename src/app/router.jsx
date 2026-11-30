@@ -10,6 +10,7 @@ import PersonalPage from '../features/personal/pages/PersonalPage';
 import LegajosPage from '../features/legajos/pages/LegajosPage';
 import BoletasPage from '../features/boletas/pages/BoletasPage';
 import PermisosPage from '../features/permisos/pages/PermisosPage';
+import AsistenciaPage from '../features/asistencia/pages/AsistenciaPage';
 import FichaPersonalPage from '../features/personal/pages/FichaPersonalPage';
 import SolicitudesVacPage from '../features/vacaciones/pages/SolicitudesVacPage';
 import VacacionesPersonalPage from '../features/vacaciones/pages/VacacionesPersonalPage';
@@ -38,6 +39,7 @@ export default function AppRouter() {
           <Route path="legajos" element={<LegajosPage />} />
           <Route path="boletas" element={<BoletasPage />} />
           <Route path="permisos" element={<PermisosPage />} />
+          <Route path="asistencia" element={<AsistenciaPage />} />
           <Route path="estructura" element={<EstructuraPage />} />
           <Route path="vacaciones/solicitudes" element={<SolicitudesVacPage />} />
           <Route path="vacaciones/personal" element={<VacacionesPersonalPage />} />

@@ -10,3 +10,10 @@ export const getVisualizacionesResumen = (empresas, filtros) =>
 
 export const exportarVisualizaciones = (empresas, filtros) =>
   descargarArchivo('boletas/visualizaciones/export', { ...empresasParam(empresas), ...filtros });
+
+/** Seguimiento por período: quién tiene boleta y si la vio, dio conformidad u observó (paginado + conteos). */
+export const getSeguimiento = (empresas, filtros) =>
+  api.get('boletas/seguimiento', { params: { ...empresasParam(empresas), ...filtros } }).then((r) => r.data);
+
+export const exportarSeguimiento = (empresas, filtros) =>
+  descargarArchivo('boletas/seguimiento/export', { ...empresasParam(empresas), ...filtros });
