@@ -134,7 +134,13 @@ export default function ContratoDetalle({ seleccion, onAccion }) {
   const venc = textoVencimiento(c);
   const enProceso = c.estado === 'P';
   const gestionar = puede('contratos.gestionar') && enProceso;
-  const ultimaEval = data.evaluaciones[0];
+  // Solo cuenta la evaluación hecha durante ESTE contrato (creada desde su inicio). Si la última es
+  // de un contrato anterior (ya renovado), se abre un período nuevo en vez de la evaluación vieja.
+  const inicio = String(c.fec_inicio ?? '').slice(0, 10);
+  const ultimaEval = data.evaluaciones.find((e) => e.estado !== 'CONTRATO_GENERADO'
+    && (!e.fecha_creacion || !inicio || String(e.fecha_creacion).slice(0, 10) >= inicio));
+  const hoy = new Date();
+  const periodoNuevo = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}`;
 
   return (
     <aside className="glass flex min-w-0 flex-[1_1_340px] flex-col gap-4 p-5.5" aria-label="Detalle del contrato">
@@ -208,7 +214,7 @@ export default function ContratoDetalle({ seleccion, onAccion }) {
       <div className="flex flex-col gap-2 border-t border-linea pt-4">
         {enProceso && c.tip_contrato !== 'IN' && (
           <Link
-            to={`/evaluaciones/${c.empresa}/${c.cod_personal}${ultimaEval ? `?periodo=${ultimaEval.periodo}` : ''}`}
+            to={`/evaluaciones/${c.empresa}/${c.cod_personal}?periodo=${ultimaEval ? ultimaEval.periodo : periodoNuevo}`}
             className="btn btn-primary"
           >
             <Icon name="evaluacion" size={18} />

@@ -67,7 +67,64 @@ function Vinculo({ v }) {
         </Dato>
         {v.legajo_docs !== null && <Dato etiqueta="Legajo">{numero(v.legajo_docs)} documentos</Dato>}
       </dl>
+      {v.laboral && <DatosLaborales l={v.laboral} />}
     </article>
+  );
+}
+
+const siNo = (x) => (x === 'S' ? 'Sí' : x === 'N' ? 'No' : null);
+const texto = (x) => (x ? nombrePersona(String(x).trim()) : null);
+
+/** Datos laborales de planilla (PLA_PERSONAL). Sin sueldo; cuentas con los 4 últimos dígitos. */
+function DatosLaborales({ l }) {
+  const grupos = [
+    ['Puesto', [
+      ['Situación laboral', texto(l.sit_laboral)], ['Categoría', texto(l.categoria)], ['Profesión', texto(l.profesion)],
+      ['Grado de instrucción', texto(l.grado_instruccion)], ['Centro de costo', l.centro_costo ? nombrePersona(l.centro_costo) : null],
+      ['División', texto(l.division)], ['Zona', texto(l.zona)], ['Horario (ERP)', texto(l.horario_erp)],
+    ]],
+    ['Pago', [
+      ['Tipo de pago', texto(l.tipo_pago)], ['Moneda', texto(l.moneda_pago)], ['Banco', l.banco_pago],
+      ['Cuenta', l.cuenta_pago ? <span className="font-mono">{texto(l.tipo_cuenta_pago) ?? ''} {l.cuenta_pago}</span> : null],
+      ['Adelanto quincenal', siNo(l.adelanto_quincenal)],
+    ]],
+    ['CTS', [
+      ['Depósito', texto(l.deposito_cts)], ['Banco', l.banco_cts],
+      ['Cuenta', l.cuenta_cts ? <span className="font-mono">{l.cuenta_cts}</span> : null], ['Moneda', texto(l.moneda_cts)],
+    ]],
+    ['Pensión y salud', [
+      ['Sistema de pensión', texto(l.sistema_pension)], ['AFP', l.afp ? String(l.afp).trim() : null],
+      ['CUSPP', l.cuspp ? <span className="font-mono">{l.cuspp}</span> : null], ['Afiliación AFP', l.fec_ins_afp ? fecha(l.fec_ins_afp) : null],
+      ['EsSalud', texto(l.essalud)], ['SCTR', texto(l.sctr)], ['Situación EsSalud', texto(l.situacion_essalud)],
+      ['Autogenerado', l.autogenerado], ['Seguro clínica', l.seguro_clinica],
+    ]],
+    ['Otros', [
+      ['Hijos', l.num_hijos !== null ? numero(l.num_hijos) : null], ['Utilidades', siNo(l.utilidades)], ['SENATI', siNo(l.senati)],
+      ['Reingreso', l.reingreso === 'S' ? `Sí${l.fec_reingreso ? ` · ${fecha(l.fec_reingreso)}` : ''}` : siNo(l.reingreso)],
+      ['Vacaciones por intranet', siNo(l.habilita_vacaciones)],
+      ['Límite días vac./año', l.limite_dias_vac_anio !== null ? numero(l.limite_dias_vac_anio) : null],
+    ]],
+  ];
+
+  return (
+    <details className="group rounded-xl border border-linea px-3.5 py-2.5" open>
+      <summary className="cursor-pointer text-[13px] font-extrabold select-none">Datos laborales (planilla)</summary>
+      <div className="mt-3 flex flex-col gap-4">
+        {grupos.map(([titulo, campos]) => {
+          const visibles = campos.filter(([, val]) => val !== null && val !== undefined && val !== '');
+          if (!visibles.length) return null;
+          return (
+            <div key={titulo}>
+              <h4 className="label mb-1.5">{titulo}</h4>
+              <dl className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-4 gap-y-2.5">
+                {visibles.map(([etq, val]) => <Dato key={etq} etiqueta={etq}>{val}</Dato>)}
+              </dl>
+            </div>
+          );
+        })}
+        <p className="text-xs text-gris">Fuente: PLA_PERSONAL{l.fec_actualiza ? ` · actualizado ${fecha(l.fec_actualiza)}${l.usuario_actualiza ? ` por ${l.usuario_actualiza}` : ''}` : ''}. No se muestra el sueldo.</p>
+      </div>
+    </details>
   );
 }
 

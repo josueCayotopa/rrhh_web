@@ -79,6 +79,15 @@ function Formulario({ datos, empresa, codPersonal, onAviso }) {
   const cab = { ...datos.cabecera, empresa };
   const gestionar = puede('evaluaciones.gestionar');
   const bloqueada = !gestionar || cab.genero_contrato;
+  // Período para iniciar una evaluación nueva: el mes actual; si ya existe, el mes siguiente al último evaluado.
+  const periodoNuevo = useMemo(() => {
+    const h = new Date();
+    const actual = h.getFullYear() * 100 + h.getMonth() + 1;
+    const ultimo = Math.max(0, ...datos.periodos.map((p) => Number(p.periodo)));
+    if (ultimo < actual) return actual;
+    const a = Math.floor(ultimo / 100), m = ultimo % 100;
+    return m === 12 ? (a + 1) * 100 + 1 : ultimo + 1;
+  }, [datos.periodos]);
   const { data: usuarios = [] } = useUsuariosEvaluacion(gestionar ? empresa : null);
 
   const porSeccion = useMemo(() => ({
@@ -210,9 +219,16 @@ function Formulario({ datos, empresa, codPersonal, onAviso }) {
       </section>
 
       {cab.genero_contrato && (
-        <p className="glass px-5 py-3.5 text-sm font-semibold text-ok" role="status">
-          Este período ya generó el contrato N° {cab.cod_contrato_nuevo}. La evaluación queda solo para consulta.
-        </p>
+        <div className="glass flex flex-wrap items-center gap-3 px-5 py-3.5" role="status">
+          <p className="flex-1 text-sm font-semibold text-ok">
+            Este período ya generó el contrato N° {cab.cod_contrato_nuevo}. La evaluación queda solo para consulta.
+          </p>
+          {gestionar && (
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setParams({ periodo: String(periodoNuevo) })}>
+              <Icon name="evaluacion" size={16} /> Nueva evaluación ({periodoTexto(periodoNuevo)})
+            </button>
+          )}
+        </div>
       )}
 
       <form onSubmit={enviar} className="flex flex-wrap items-start gap-4">
