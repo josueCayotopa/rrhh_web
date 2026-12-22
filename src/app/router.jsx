@@ -16,6 +16,8 @@ import SolicitudesVacPage from '../features/vacaciones/pages/SolicitudesVacPage'
 import VacacionesPersonalPage from '../features/vacaciones/pages/VacacionesPersonalPage';
 import EvaluacionesPage from '../features/evaluaciones/pages/EvaluacionesPage';
 import EvaluacionPage from '../features/evaluaciones/pages/EvaluacionPage';
+import ReclutamientoPage from '../features/reclutamiento/pages/ReclutamientoPage';
+import RequerimientoPage from '../features/reclutamiento/pages/RequerimientoPage';
 
 function Protegida() {
   const { autenticado, cargando } = useAuth();
@@ -44,6 +46,8 @@ export default function AppRouter() {
           <Route path="vacaciones/solicitudes" element={<SolicitudesVacPage />} />
           <Route path="vacaciones/personal" element={<VacacionesPersonalPage />} />
           <Route path="contratos" element={<ContratosPage />} />
+          <Route path="reclutamiento" element={<ReclutamientoPage />} />
+          <Route path="reclutamiento/:empresa/:id" element={<RequerimientoPage />} />
           <Route path="evaluaciones" element={<EvaluacionesPage />} />
           <Route path="evaluaciones/:empresa/:codPersonal" element={<EvaluacionPage />} />
           {/* Los módulos aún no construidos caen aquí. */}

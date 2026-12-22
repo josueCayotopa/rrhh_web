@@ -30,3 +30,29 @@ export function useAsignarEvaluaciones() {
     },
   });
 }
+
+// ── Organigrama, plazas, puestos y jefes ────────────────────────────────────
+const conEmpresas = (clave, fn) => function useConsulta(filtros, opciones = {}) {
+  const { seleccionadas } = useEmpresas();
+  return useQuery({
+    queryKey: ['estructura', clave, seleccionadas, filtros],
+    queryFn: () => fn(seleccionadas, filtros),
+    placeholderData: (previo) => previo,
+    ...opciones,
+  });
+};
+export const useOrganigrama = conEmpresas('organigrama', (e) => api.getOrganigrama(e));
+export const usePlazas = conEmpresas('plazas', api.getPlazas);
+export const useSinPlaza = conEmpresas('sin-plaza', api.getSinPlaza);
+export const usePuestos = conEmpresas('puestos', api.getPuestos);
+export const useJefes = conEmpresas('jefes', api.getJefes);
+
+export const useCatalogosOrg = (empresa) => useQuery({
+  queryKey: ['estructura', 'catalogos', empresa], queryFn: () => api.getCatalogosOrg(empresa), enabled: Boolean(empresa), staleTime: 60000,
+});
+
+/** Cualquier cambio de plazas/puestos/jefes refresca todo el módulo de estructura. */
+export function useAccionOrg(fn) {
+  const cliente = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => cliente.invalidateQueries({ queryKey: ['estructura'] }) });
+}

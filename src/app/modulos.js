@@ -8,12 +8,13 @@ export const GRUPOS = [
     nombre: 'Organización',
     modulos: [
       { clave: 'personal', nombre: 'Personal', ruta: '/personal', icono: 'personal', estado: 'listo', descripcion: 'Lista única por persona, código en cada empresa y ficha 360°.' },
-      { clave: 'estructura', nombre: 'Estructura organizacional', ruta: '/estructura', icono: 'estructura', estado: 'listo', descripcion: 'Empresa › sede › área › cargo, jefes y asignación de evaluaciones.' },
+      { clave: 'estructura', nombre: 'Estructura organizacional', ruta: '/estructura', icono: 'estructura', estado: 'listo', descripcion: 'Organigrama por sucursal y área, plazas, puestos con perfil y jefe por plaza.' },
     ],
   },
   {
     nombre: 'Contratación',
     modulos: [
+      { clave: 'reclutamiento', nombre: 'Reclutamiento', ruta: '/reclutamiento', icono: 'reclutamiento', estado: 'listo', descripcion: 'Requerimiento desde una plaza, aprobación, postulantes, entrevistas y oferta.' },
       { clave: 'contratos', nombre: 'Contratos', ruta: '/contratos', icono: 'contratos', estado: 'listo', descripcion: 'Registro, renovación, cese y vencimientos.', indicador: 'contratos_por_vencer' },
       { clave: 'evaluaciones', nombre: 'Evaluación de desempeño', ruta: '/evaluaciones', icono: 'evaluacion', estado: 'listo', descripcion: 'Calificación RR.HH. y jefe, aprobaciones y renovación.' },
     ],

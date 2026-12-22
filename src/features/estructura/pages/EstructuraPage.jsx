@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Icon from '../../../components/Icon';
-import { Indicador, Paginacion, Segmentado, Vacio } from '../../../components/ui';
+import { Aviso, Indicador, Paginacion, Segmentado, Vacio } from '../../../components/ui';
 import { mensajeError } from '../../../api/client';
 import { useAuth } from '../../../context/AuthContext';
 import { fecha, iniciales, nombreEmpresa, nombrePersona, numero, periodoTexto } from '../../../lib/format';
 import AsignarEvaluacionModal from '../components/AsignarEvaluacionModal';
+import JefesTab from '../components/JefesTab';
+import PlazasTab from '../components/PlazasTab';
+import PuestosTab from '../components/PuestosTab';
 import { useEstructura, usePersonalNodo } from '../hooks/useEstructura';
 
 const FILTROS = [
@@ -95,7 +98,7 @@ function Nodo({ nivel, nodo, ruta, seleccion, onElegir, abiertos, alternar }) {
   );
 }
 
-export default function EstructuraPage() {
+function PersonalVista() {
   const { puede, empresas } = useAuth();
   const estructura = useEstructura();
   const arbol = useMemo(() => armarArbol(estructura.data ?? []), [estructura.data]);
@@ -138,14 +141,6 @@ export default function EstructuraPage() {
 
   return (
     <>
-      <section className="glass flex flex-wrap items-end gap-4 px-6 py-5">
-        <div className="flex-[1_1_320px]">
-          <nav aria-label="Ruta" className="text-[13px] font-medium text-gris">Organización › <span className="font-semibold text-tinta">Estructura organizacional</span></nav>
-          <h1 className="mt-1 text-[28px] font-extrabold tracking-tight">Estructura organizacional</h1>
-          <p className="mt-1 text-sm text-gris">Personal activo por empresa, sede, área y cargo, con su jefe en la intranet. Desde aquí se asignan las evaluaciones para renovación.</p>
-        </div>
-      </section>
-
       <section aria-label="Indicadores" className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4">
         <Indicador titulo="Personal activo" valor={totales.personal} detalle={`${arbol.length} empresas`} cargando={estructura.isPending} />
         <Indicador titulo="Por evaluar" valor={totales.por_evaluar} detalle="Contrato por vencer sin evaluación" color="text-info"
@@ -287,6 +282,53 @@ export default function EstructuraPage() {
           onCerrar={() => { setModal(false); setMarcados(new Map()); }}
         />
       )}
+    </>
+  );
+}
+
+const PESTANAS = [
+  { valor: 'plazas', texto: 'Organigrama y plazas' },
+  { valor: 'puestos', texto: 'Puestos y perfiles' },
+  { valor: 'jefes', texto: 'Jefes y aprobación' },
+  { valor: 'personal', texto: 'Personal por estructura' },
+];
+
+/**
+ * Estructura organizacional: organigrama por empresa › sucursal › área con plazas
+ * presupuestadas, puestos con perfil, jefe por plaza (define quién aprueba en la
+ * intranet) y la vista del personal con su contrato y evaluación.
+ */
+export default function EstructuraPage() {
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') ?? 'plazas';
+  const [aviso, setAviso] = useState(null);
+
+  useEffect(() => {
+    if (!aviso || aviso.tipo === 'error') return undefined;
+    const id = setTimeout(() => setAviso(null), 6000);
+    return () => clearTimeout(id);
+  }, [aviso]);
+
+  return (
+    <>
+      <section className="glass flex flex-wrap items-end gap-4 px-6 py-5">
+        <div className="flex-[1_1_320px]">
+          <nav aria-label="Ruta" className="text-[13px] font-medium text-gris">Organización › <span className="font-semibold text-tinta">Estructura organizacional</span></nav>
+          <h1 className="mt-1 text-[28px] font-extrabold tracking-tight">Estructura organizacional</h1>
+          <p className="mt-1 text-sm text-gris">Organigrama por empresa, sucursal y área; puestos con perfil y plazas presupuestadas; y el jefe de cada plaza, que define quién aprueba.</p>
+        </div>
+      </section>
+
+      <div className="overflow-x-auto">
+        <Segmentado etiqueta="Sección" valor={tab} onCambio={(v) => setParams(v === 'plazas' ? {} : { tab: v }, { replace: true })} opciones={PESTANAS} />
+      </div>
+
+      <Aviso aviso={aviso} onCerrar={() => setAviso(null)} />
+
+      {tab === 'plazas' && <PlazasTab onAviso={setAviso} />}
+      {tab === 'puestos' && <PuestosTab onAviso={setAviso} />}
+      {tab === 'jefes' && <JefesTab onAviso={setAviso} />}
+      {tab === 'personal' && <PersonalVista />}
     </>
   );
 }
